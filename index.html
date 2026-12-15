@@ -5,10 +5,12 @@
   <!--
     Content-Security-Policy as a meta tag, because GitHub Pages can't send headers.
     The sha256 allows only the theme bootstrap script below; recompute it if that
-    script changes (see docs/security.md). frame-ancestors can only be set as a
-    real header, so it lives in the Cloudflare rules described in the same doc.
+    script changes (see docs/security.md). The cloudflareinsights.com entries allow
+    the Cloudflare Web Analytics beacon that Cloudflare injects at the edge.
+    frame-ancestors can only be set as a real header, so it lives in the Cloudflare
+    rules described in the same doc.
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ans/3kRrQqCU/6OeOHAs/QpcxF7QBfT4TcaTYBaKUb0='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ans/3kRrQqCU/6OeOHAs/QpcxF7QBfT4TcaTYBaKUb0=' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />

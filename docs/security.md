@@ -12,7 +12,7 @@ the repo for what a page can enforce itself, and Cloudflare for real headers and
 | No inline `style=""` attributes or event handlers, so the CSP needs no `'unsafe-inline'` | `index.html`, `assets/css/style.css` |
 | `Referrer-Policy: strict-origin-when-cross-origin` as a `<meta>` tag | `index.html`, `404.html` |
 | External links open with `rel="noopener"` | `index.html` |
-| No third-party JavaScript, no analytics, no forms | — |
+| No third-party JavaScript of our own, no forms. The one outside script is Cloudflare Web Analytics (cookieless), which Cloudflare injects at the edge; the CSP allows exactly `static.cloudflareinsights.com` for the script and `cloudflareinsights.com` for its reports | `index.html`, `404.html` |
 | `security.txt` (RFC 9116) with a contact address and expiry | `.well-known/security.txt` |
 | `.nojekyll` so GitHub Pages serves `.well-known/` as-is | `.nojekyll` |
 | A `noindex` 404 page | `404.html` |
@@ -48,15 +48,16 @@ real headers. These are dashboard settings for the `r4rajat.com` zone.
 
    | Header | Value |
    |---|---|
-   | `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'sha256-ans/3kRrQqCU/6OeOHAs/QpcxF7QBfT4TcaTYBaKUb0='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests` |
+   | `Content-Security-Policy` | `default-src 'self'; script-src 'self' 'sha256-ans/3kRrQqCU/6OeOHAs/QpcxF7QBfT4TcaTYBaKUb0=' https://static.cloudflareinsights.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests` |
    | `X-Content-Type-Options` | `nosniff` |
    | `X-Frame-Options` | `DENY` |
    | `Referrer-Policy` | `strict-origin-when-cross-origin` |
    | `Permissions-Policy` | `camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()` |
    | `Cross-Origin-Opener-Policy` | `same-origin` |
 
-   Keep the CSP header's `sha256-…` in step with the meta tag (`scripts/csp_hashes.py` prints it). If the two
-   policies differ, browsers enforce both, so the stricter one wins.
+   Keep the CSP header in step with the meta tag: same `sha256-…` (`scripts/csp_hashes.py` prints it) and the
+   same hosts. Browsers enforce both policies, so anything allowed in only one of them is still blocked.
+   If you turn off Cloudflare Web Analytics, remove the two `cloudflareinsights.com` entries from both.
 
 Check the result with `curl -sI https://r4rajat.com/` or securityheaders.com.
 
