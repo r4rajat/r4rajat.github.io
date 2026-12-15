@@ -1,0 +1,15 @@
+{
+  "name": "Rajat Gupta",
+  "short_name": "Rajat Gupta",
+  "description": "Senior software engineer building Kubernetes operators, Go backends and backup systems.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#0b0d0c",
+  "theme_color": "#0b0d0c",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/assets/img/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/assets/img/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}

@@ -2,52 +2,100 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
+  <!--
+    Content-Security-Policy as a meta tag, because GitHub Pages can't send headers.
+    The sha256 allows only the theme bootstrap script below; recompute it if that
+    script changes (see docs/security.md). frame-ancestors can only be set as a
+    real header, so it lives in the Cloudflare rules described in the same doc.
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ans/3kRrQqCU/6OeOHAs/QpcxF7QBfT4TcaTYBaKUb0='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark light" />
-  <meta name="theme-color" content="#0a0a0b" media="(prefers-color-scheme: dark)" />
-  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f2f0e9" media="(prefers-color-scheme: light)" />
 
-  <title>Rajat Gupta | Product Engineer &amp; Kubernetes Developer</title>
-  <meta name="description" content="Rajat Gupta is a product engineer and Kubernetes developer building cloud-native tooling, Go controllers, APIs, and automation." />
+  <title>Rajat Gupta · Senior Software Engineer (Go, Kubernetes)</title>
+  <meta name="description" content="Rajat Gupta is a senior software engineer building Kubernetes operators, Go backends and backup systems. Now at Tensormem.ai." />
   <meta name="author" content="Rajat Gupta" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-  <meta name="keywords" content="Rajat Gupta, product engineer, Kubernetes developer, Golang developer, cloud native, open source" />
 
-  <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="canonical" href="https://r4rajat.com/" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="me" href="https://github.com/r4rajat" />
+  <link rel="me" href="https://www.linkedin.com/in/rajat-gupta" />
 
-  <meta property="og:title" content="Rajat Gupta | Product Engineer &amp; Kubernetes Developer" />
-  <meta property="og:description" content="Product engineer building cloud-native tooling, Go controllers, APIs, and automation." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://r4rajat.com/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:locale" content="en_US" />
   <meta property="og:site_name" content="Rajat Gupta" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Rajat Gupta | Product Engineer &amp; Kubernetes Developer" />
-  <meta name="twitter:description" content="Product engineer building cloud-native tooling, Go controllers, APIs, and automation." />
+  <meta property="profile:first_name" content="Rajat" />
+  <meta property="profile:last_name" content="Gupta" />
+  <meta property="profile:username" content="r4rajat" />
+  <meta property="og:url" content="https://r4rajat.com/" />
+  <meta property="og:title" content="Rajat Gupta · Senior Software Engineer (Go, Kubernetes)" />
+  <meta property="og:description" content="Kubernetes operators, Go backends and backup systems that move terabytes. Currently at Tensormem.ai." />
+  <meta property="og:image" content="https://r4rajat.com/assets/img/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Rajat Gupta, Senior Software Engineer. Go, Kubernetes, distributed systems." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rajat Gupta · Senior Software Engineer (Go, Kubernetes)" />
+  <meta name="twitter:description" content="Kubernetes operators, Go backends and backup systems that move terabytes. Currently at Tensormem.ai." />
+  <meta name="twitter:image" content="https://r4rajat.com/assets/img/og.png" />
+  <meta name="twitter:image:alt" content="Rajat Gupta, Senior Software Engineer. Go, Kubernetes, distributed systems." />
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Rajat Gupta",
-      "url": "https://r4rajat.com/",
-      "jobTitle": "Product Engineer",
-      "description": "Product engineer building cloud-native tooling, Kubernetes controllers, APIs, and automation.",
-      "sameAs": [
-        "https://github.com/r4rajat",
-        "https://www.linkedin.com/in/rajat-gupta"
-      ],
-      "knowsAbout": ["Kubernetes", "Golang", "Python", "Cloud Native Development", "APIs", "Open Source"]
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://r4rajat.com/#website",
+          "url": "https://r4rajat.com/",
+          "name": "Rajat Gupta",
+          "inLanguage": "en",
+          "publisher": { "@id": "https://r4rajat.com/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://r4rajat.com/#profile",
+          "url": "https://r4rajat.com/",
+          "name": "Rajat Gupta · Senior Software Engineer (Go, Kubernetes)",
+          "isPartOf": { "@id": "https://r4rajat.com/#website" },
+          "dateModified": "2026-12-15",
+          "mainEntity": { "@id": "https://r4rajat.com/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://r4rajat.com/#person",
+          "name": "Rajat Gupta",
+          "alternateName": "r4rajat",
+          "url": "https://r4rajat.com/",
+          "jobTitle": "Senior Software Engineer",
+          "description": "Senior software engineer building Kubernetes operators, Go backends and backup systems.",
+          "worksFor": { "@type": "Organization", "name": "Tensormem.ai", "url": "https://tensormem.ai" },
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": "Lovely Professional University" },
+          "award": ["Infranaut of the Month, InfraCloud Technologies (2023)", "Raving Reviews Award, Apisero Inc. (2022)"],
+          "sameAs": [
+            "https://github.com/r4rajat",
+            "https://www.linkedin.com/in/rajat-gupta"
+          ],
+          "knowsAbout": ["Go", "Kubernetes", "Kubernetes operators", "Distributed systems", "Backup and disaster recovery", "Kopia", "Kanister"]
+        }
+      ]
     }
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Axes trimmed to the ranges the stylesheet uses, to keep the font download small. -->
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-
   <link rel="stylesheet" href="assets/css/style.css" />
 
   <script>
@@ -64,32 +112,26 @@
   <a href="#main" class="skip-link">Skip to main content</a>
 
   <header class="nav" id="top">
-    <div class="nav-inner">
-      <a class="brand" href="#top" aria-label="Home — Rajat Gupta">
-        <span class="brand-mark">RG</span>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Rajat Gupta, back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
         <span class="brand-name">Rajat Gupta</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#open-source">Open source</a></li>
           <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#education">Education</a></li>
+          <li><a href="#stack">Stack</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <button
-          type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Toggle color theme"
-          aria-pressed="false"
-          title="Toggle theme"
-        >
+        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" aria-pressed="false">
           <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
@@ -98,18 +140,9 @@
             <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
           </svg>
         </button>
-
-        <a href="resume.pdf" class="btn btn-resume" target="_blank" rel="noopener">Résumé</a>
-
-        <button
-          type="button"
-          class="hamburger"
-          id="hamburger"
-          aria-label="Open menu"
-          aria-expanded="false"
-          aria-controls="mobile-menu"
-        >
-          <span></span><span></span><span></span>
+        <a href="resume.pdf" class="btn btn-ghost btn-sm nav-resume" target="_blank" rel="noopener">Résumé</a>
+        <button type="button" class="icon-btn hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span>
         </button>
       </div>
     </div>
@@ -117,126 +150,265 @@
     <div class="mobile-menu" id="mobile-menu" hidden>
       <nav aria-label="Mobile">
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#contact">Contact</a></li>
-          <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></li>
+          <li><a href="#work"><span>01</span>Work</a></li>
+          <li><a href="#open-source"><span>02</span>Open source</a></li>
+          <li><a href="#projects"><span>03</span>Projects</a></li>
+          <li><a href="#stack"><span>04</span>Stack</a></li>
+          <li><a href="#education"><span>05</span>Education</a></li>
+          <li><a href="#contact"><span>06</span>Contact</a></li>
+          <li><a href="resume.pdf" target="_blank" rel="noopener"><span>PDF</span>Résumé</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main">
+    <!-- ================================================================ HERO -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <div class="container">
-        <p class="hero-eyebrow">Hi, I'm</p>
-        <h1 id="hero-title" class="hero-name">Rajat Gupta</h1>
-        <p class="hero-role">
-          <span class="hero-role-prefix">a&nbsp;</span><span class="rotating" id="rotating-role" aria-live="polite">Developer</span>
-        </p>
-        <p class="hero-intro">
-          Focused on software development and Kubernetes — building tooling, APIs, and
-          automation that solves real-world problems.
-        </p>
-        <ul class="hero-meta" aria-label="Areas of focus">
-          <li>Product engineering</li>
-          <li>Kubernetes</li>
-          <li>Open source</li>
-        </ul>
-        <div class="hero-cta">
-          <a href="resume.pdf" class="btn btn-primary" target="_blank" rel="noopener">Read my résumé</a>
-          <a href="#contact" class="btn btn-secondary">Get in touch</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section reveal" aria-labelledby="about-title">
-      <div class="container container-narrow">
-        <p class="section-eyebrow">01 — About</p>
-        <h2 id="about-title" class="section-title">A little about me</h2>
-        <div class="prose">
-          <p>
-            Focused and enthusiastic developer with a keen interest in software development
-            and Kubernetes. Through deep exposure to the underlying concepts and applying
-            them across various projects, my love for these domains has only grown. I'm a
-            passionate individual who thrives on building and applying solutions to
-            real-world industry problems.
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Now: Senior Software Engineer at
+            <a href="https://tensormem.ai" target="_blank" rel="noopener">Tensormem.ai</a>
           </p>
+
+          <h1 id="hero-title" class="hero-name">Rajat<br />Gupta</h1>
+
+          <p class="hero-role mono">
+            <span>Go</span><span>Kubernetes</span><span>Distributed systems</span>
+          </p>
+
+          <p class="hero-lede">
+            I write Go for the parts of infrastructure that can't fail quietly:
+            Kubernetes operators, backup and restore engines, and the APIs around them.
+            I'm currently bringing software built for bare metal onto Kubernetes.
+          </p>
+
+          <div class="hero-cta">
+            <a href="resume.pdf" class="btn btn-primary" target="_blank" rel="noopener">
+              Download résumé
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14" /></svg>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Get in touch</a>
+          </div>
+
+          <p class="hero-loc mono">India · open to remote work and relocation</p>
         </div>
+
+        <figure class="fig hero-fig">
+          <div class="cluster" id="cluster">
+            <div class="cluster-bar mono">
+              <span class="cluster-kind">deployment/<b>site</b></span>
+              <span class="cluster-ns">ns: r4rajat</span>
+              <span class="cluster-health" data-health="ok">
+                <i aria-hidden="true"></i>
+                <span data-cluster-status>ready 9/9</span>
+              </span>
+            </div>
+
+            <div class="cluster-body">
+              <div class="queue" aria-hidden="true">
+                <span class="queue-label mono">pending</span>
+                <div class="queue-pods" data-cluster-queue></div>
+              </div>
+
+              <div class="nodes" data-cluster-nodes aria-hidden="true">
+                <div class="node">
+                  <div class="node-head mono"><span>node-a</span><span>3/4</span></div>
+                  <div class="slots">
+                    <div class="slot"><span class="pod" data-state="running"></span></div>
+                    <div class="slot"><span class="pod" data-state="running"></span></div>
+                    <div class="slot"><span class="pod" data-state="running"></span></div>
+                    <div class="slot"></div>
+                  </div>
+                </div>
+                <div class="node">
+                  <div class="node-head mono"><span>node-b</span><span>3/4</span></div>
+                  <div class="slots">
+                    <div class="slot"><span class="pod" data-state="running"></span></div>
+                    <div class="slot"><span class="pod" data-state="running"></span></div>
+                    <div class="slot"><span class="pod" data-state="running"></span></div>
+                    <div class="slot"></div>
+                  </div>
+                </div>
+                <div class="node">
+                  <div class="node-head mono"><span>node-c</span><span>3/4</span></div>
+                  <div class="slots">
+                    <div class="slot"><span class="pod" data-state="running"></span></div>
+                    <div class="slot"><span class="pod" data-state="running"></span></div>
+                    <div class="slot"><span class="pod" data-state="running"></span></div>
+                    <div class="slot"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <ol class="cluster-log mono" data-cluster-log aria-hidden="true">
+              <li><b class="ev ev-normal">ScalingReplicaSet</b><span>Scaled up replica set site to 9</span></li>
+              <li><b class="ev ev-ok">Ready</b><span>9/9 replicas available</span></li>
+            </ol>
+
+            <div class="cluster-foot">
+              <button type="button" class="chaos-btn mono" data-cluster-chaos>
+                <span aria-hidden="true">$</span> kubectl delete pod --random
+              </button>
+              <span class="cluster-hint">or click any pod</span>
+            </div>
+          </div>
+          <figcaption class="fig-cap mono">
+            <span>Fig. 01</span> A controller keeping nine replicas running. Delete a pod and watch it come back.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <ul class="metrics reveal" aria-label="Selected numbers">
+          <li class="metric">
+            <p class="metric-value">7+<small>years</small></p>
+            <div class="viz-bars viz-years" aria-hidden="true"></div>
+            <p class="metric-label">in backend and cloud-native systems, 4+ of them writing Go.</p>
+          </li>
+          <li class="metric">
+            <p class="metric-value">24h<span class="metric-arrow" aria-hidden="true">→</span><span class="sr-only"> down to </span>18h</p>
+            <div class="viz-bars viz-hours" aria-hidden="true"></div>
+            <p class="metric-label">backup window on terabyte-scale customer volumes, after adding Linux page-cache read hints.</p>
+          </li>
+          <li class="metric">
+            <p class="metric-value">−30%</p>
+            <div class="viz-bars viz-memory" aria-hidden="true"></div>
+            <p class="metric-label">memory use from the same change to the Go backup engine.</p>
+          </li>
+          <li class="metric">
+            <p class="metric-value">39+</p>
+            <div class="viz-bars viz-prs" aria-hidden="true"></div>
+            <p class="metric-label">merged pull requests to Kanister, a CNCF sandbox project.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section id="experience" class="section reveal" aria-labelledby="experience-title">
-      <div class="container">
-        <p class="section-eyebrow">02 — Experience</p>
-        <h2 id="experience-title" class="section-title">Where I've worked</h2>
+    <!-- ================================================================ WORK -->
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="section-index mono">01 / Work</p>
+          <div>
+            <h2 id="work-title" class="section-title">Where I've shipped</h2>
+            <p class="section-sub">Backend services, cloud-native platforms and storage, newest first.</p>
+          </div>
+        </header>
 
-        <ol class="timeline">
-          <li class="timeline-item">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">
-                Product Engineer
-                <span class="timeline-at">at</span>
-                <a href="https://www.infracloud.io/" target="_blank" rel="noopener" class="timeline-company">InfraCloud Technologies</a>
-              </h3>
-              <p class="timeline-meta">May 2022 — Present</p>
-              <ul class="timeline-bullets">
-                <li>Building controllers for Kubernetes-driven applications.</li>
-                <li>Contributing to open source.</li>
-                <li>Writing clean, well-tested code across multiple projects.</li>
-              </ul>
-            </div>
-          </li>
-
-          <li class="timeline-item">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">
+        <ol class="log">
+          <li class="commit is-head reveal">
+            <div class="commit-rail" aria-hidden="true"><span class="commit-dot"></span></div>
+            <p class="commit-when mono"><span class="ref">HEAD</span>Dec 2026 — Present</p>
+            <div class="commit-body">
+              <h3 class="commit-title">
                 Senior Software Engineer
-                <span class="timeline-at">at</span>
-                <a href="https://www.apisero.com/" target="_blank" rel="noopener" class="timeline-company">Apisero Inc.</a>
+                <span class="commit-at">at</span>
+                <a href="https://tensormem.ai" target="_blank" rel="noopener">Tensormem.ai</a>
               </h3>
-              <p class="timeline-meta">Aug 2021 — May 2022</p>
-              <ul class="timeline-bullets">
-                <li>Designed high-quality, resilient APIs using MuleSoft.</li>
-                <li>Implemented Runtime Fabric variations on AWS EKS.</li>
+              <ul class="bullets">
+                <li><strong>Owning Kubernetes for the platform</strong>, starting with introducing Kubernetes-based deployment.</li>
+                <li><strong>Writing operators for software built for bare metal</strong>, so it can be deployed and run natively on Kubernetes.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies">
+                <li>Kubernetes</li><li>Operators</li><li>Bare metal</li>
               </ul>
             </div>
           </li>
 
-          <li class="timeline-item">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">
+          <li class="commit reveal">
+            <div class="commit-rail" aria-hidden="true"><span class="commit-dot"></span></div>
+            <p class="commit-when mono">May 2022 — Sep 2026</p>
+            <div class="commit-body">
+              <h3 class="commit-title">
+                Senior Software Engineer / Product Engineer
+                <span class="commit-at">at</span>
+                <a href="https://www.infracloud.io/" target="_blank" rel="noopener">InfraCloud Technologies</a>
+              </h3>
+              <p class="commit-place mono">Pune, India</p>
+              <ul class="bullets">
+                <li><strong>Built core Go microservices and REST APIs</strong> connecting Kubernetes controllers to frontend dashboards, plus data movers for third-party storage engines (Kopia, Kanister).</li>
+                <li><strong>Cut backup time from 24h to 18h and memory use by 30%</strong> on terabyte-scale workloads by adding Linux page-cache read hints to the Go engine.</li>
+                <li><strong>Resolved a critical concurrency freeze and auth failures</strong> during 25-VM soak testing under heavy parallel load, eliminating 2-hour export stalls.</li>
+                <li><strong>Boosted backup speed by 12% and prevented OOM kills</strong> on customer volumes by moving the cache to dedicated Kubernetes volumes with block-level 2,000 MiB limits.</li>
+                <li><strong>Eliminated client timeouts on 2 GB repository indexes</strong> with dynamic Helm cache and timeout controls, doubling the default startup limits.</li>
+                <li><strong>Prevented Kubernetes resource leaks</strong> (Services, Secrets, NetworkPolicies) with owner references, and kept MAC addresses stable for restored KubeVirt VMs.</li>
+                <li><strong>Owned features end to end</strong>: API and architecture design docs, cross-team reviews, and mentoring junior engineers.</li>
+              </ul>
+              <p class="award">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" /><path d="M8.5 14 7 22l5-3 5 3-1.5-8" /></svg>
+                Infranaut of the Month <span class="mono">Mar 2023</span>
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>Go</li><li>Kubernetes</li><li>Kopia</li><li>Kanister</li><li>Helm</li><li>KubeVirt</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="commit reveal">
+            <div class="commit-rail" aria-hidden="true"><span class="commit-dot"></span></div>
+            <p class="commit-when mono">Aug 2021 — May 2022</p>
+            <div class="commit-body">
+              <h3 class="commit-title">
+                Senior Software Engineer
+                <span class="commit-at">at</span>
+                <a href="https://www.apisero.com/" target="_blank" rel="noopener">Apisero Inc.</a>
+              </h3>
+              <p class="commit-place mono">Pune, India</p>
+              <ul class="bullets">
+                <li><strong>Deployed MuleSoft Runtime Fabric on Amazon EKS</strong>, giving enterprise client API microservices scalable, highly available container infrastructure.</li>
+                <li><strong>Built and documented secure REST APIs</strong>, and ran workshops upskilling the team on cloud-native integration and Kubernetes best practices.</li>
+              </ul>
+              <p class="award">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" /><path d="M8.5 14 7 22l5-3 5 3-1.5-8" /></svg>
+                Raving Reviews Award, multiple times <span class="mono">Apr 2022</span>
+              </p>
+              <ul class="tags" aria-label="Technologies">
+                <li>MuleSoft</li><li>Amazon EKS</li><li>REST APIs</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="commit reveal">
+            <div class="commit-rail" aria-hidden="true"><span class="commit-dot"></span></div>
+            <p class="commit-when mono">Sep 2020 — Aug 2021</p>
+            <div class="commit-body">
+              <h3 class="commit-title">
                 Software Engineer
-                <span class="timeline-at">at</span>
-                <a href="https://www.gslab.com/" target="_blank" rel="noopener" class="timeline-company">Great Software Laboratory</a>
+                <span class="commit-at">at</span>
+                <a href="https://www.gslab.com/" target="_blank" rel="noopener">Great Software Laboratory</a>
               </h3>
-              <p class="timeline-meta">Sept 2020 — Aug 2021</p>
-              <ul class="timeline-bullets">
-                <li>Wrote high-quality code with thorough tests and documentation.</li>
-                <li>Shipped apps on Docker; deployed to Kubernetes and OpenShift.</li>
+              <p class="commit-place mono">Pune, India</p>
+              <ul class="bullets">
+                <li><strong>Architected a multi-cloud service orchestrator</strong> (Go, Python/Flask, MongoDB) that automates hundreds of VMs and Kubernetes clusters across AWS, Azure, GCP and KVM.</li>
+                <li><strong>Containerized microservices with Docker and deployed them on Kubernetes and OpenShift</strong>, turning enterprise client requirements into resilient, test-driven production software.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies">
+                <li>Go</li><li>Python</li><li>Flask</li><li>MongoDB</li><li>OpenShift</li>
               </ul>
             </div>
           </li>
 
-          <li class="timeline-item">
-            <div class="timeline-dot" aria-hidden="true"></div>
-            <div class="timeline-content">
-              <h3 class="timeline-role">
+          <li class="commit reveal">
+            <div class="commit-rail" aria-hidden="true"><span class="commit-dot"></span></div>
+            <p class="commit-when mono">Aug 2019 — Sep 2020</p>
+            <div class="commit-body">
+              <h3 class="commit-title">
                 Software Development Intern
-                <span class="timeline-at">at</span>
-                <a href="https://www.gslab.com/" target="_blank" rel="noopener" class="timeline-company">Great Software Laboratory</a>
+                <span class="commit-at">at</span>
+                <a href="https://www.gslab.com/" target="_blank" rel="noopener">Great Software Laboratory</a>
               </h3>
-              <p class="timeline-meta">Aug 2019 — Sept 2020</p>
-              <ul class="timeline-bullets">
-                <li>Hands-on learning across a range of technologies.</li>
-                <li>Wrote clean, well-tested code for internal projects.</li>
+              <p class="commit-place mono">Pune, India</p>
+              <ul class="bullets">
+                <li><strong>Built backend automation prototypes and REST APIs</strong> in Python and Flask, with unit test suites and documentation for in-house infrastructure tools.</li>
+                <li><strong>Converted to full-time Software Engineer on graduation</strong> on the strength of contributions to core internal cloud tooling.</li>
+              </ul>
+              <ul class="tags" aria-label="Technologies">
+                <li>Python</li><li>Flask</li><li>REST APIs</li>
               </ul>
             </div>
           </li>
@@ -244,212 +416,367 @@
       </div>
     </section>
 
-    <section id="projects" class="section reveal" aria-labelledby="projects-title">
-      <div class="container">
-        <p class="section-eyebrow">03 — Projects</p>
-        <h2 id="projects-title" class="section-title">Things I've built</h2>
-
-        <div class="filters" role="tablist" aria-label="Filter projects">
-          <button class="filter-chip is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter-chip" data-filter="python" role="tab" aria-selected="false">Python</button>
-          <button class="filter-chip" data-filter="golang" role="tab" aria-selected="false">Golang</button>
-          <button class="filter-chip" data-filter="rpa" role="tab" aria-selected="false">RPA</button>
-        </div>
-
-        <div class="project-grid" id="project-grid">
-          <!-- JavaScript enhances this list with filtering and expandable details. -->
-          <noscript>
-            <article>
-              <h3>Kanister</h3>
-              <p>Open-source contributions to a data-protection workflow management tool for Kubernetes, written in Go.</p>
-              <a href="https://github.com/kanisterio/kanister">View Kanister on GitHub</a>
-            </article>
-            <article>
-              <h3>Backstore</h3>
-              <p>A Go-based Kubernetes controller for backing up and restoring persistent volume claim data on demand.</p>
-              <a href="https://github.com/r4rajat/backstore">View Backstore on GitHub</a>
-            </article>
-            <article>
-              <h3>URL Shortener Backend</h3>
-              <p>A FastAPI service using MongoDB and Memcached to create and quickly resolve short URLs.</p>
-              <a href="https://github.com/r4rajat/URL_Shortner_Backend">View URL Shortener on GitHub</a>
-            </article>
-            <article>
-              <h3>Netpolmgr</h3>
-              <p>A Go Kubernetes validating admission webhook that protects pod labels referenced by network policies.</p>
-              <a href="https://github.com/r4rajat/netpolmgr">View Netpolmgr on GitHub</a>
-            </article>
-            <article>
-              <h3>Robot Framework Demo</h3>
-              <p>Robot Framework, Selenium, and Python examples for browser automation and RPA.</p>
-              <a href="https://github.com/r4rajat/robot-framework-demo">View Robot Framework Demo on GitHub</a>
-            </article>
-          </noscript>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="section reveal" aria-labelledby="skills-title">
-      <div class="container">
-        <p class="section-eyebrow">04 — Skills</p>
-        <h2 id="skills-title" class="section-title">Tools of the trade</h2>
-
-        <div class="skill-groups">
-          <div class="skill-group">
-            <h3>Languages &amp; Databases</h3>
-            <ul class="pills" aria-label="Languages and databases">
-              <li>Python</li>
-              <li>Golang</li>
-              <li>MongoDB</li>
-              <li>MySQL</li>
-            </ul>
+    <!-- ================================================================ OPEN SOURCE -->
+    <section id="open-source" class="section" aria-labelledby="oss-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="section-index mono">02 / Open source</p>
+          <div>
+            <h2 id="oss-title" class="section-title">Upstream work</h2>
+            <p class="section-sub">A lot of my public code lives in other people's repositories.</p>
           </div>
+        </header>
 
-          <div class="skill-group">
-            <h3>Frameworks</h3>
-            <ul class="pills" aria-label="Frameworks">
-              <li>Kubernetes client-go</li>
-              <li>Flask</li>
-              <li>FastAPI</li>
-              <li>Django</li>
-              <li>Jinja</li>
-              <li>Node.js</li>
-              <li>Robot Framework</li>
-            </ul>
-          </div>
-
-          <div class="skill-group">
-            <h3>Tools &amp; Technology</h3>
-            <ul class="pills" aria-label="Tools and technology">
-              <li>Git</li>
-              <li>Docker</li>
-              <li>Kubernetes</li>
-              <li>MuleSoft</li>
-              <li>Codefresh</li>
-              <li>Jenkins</li>
-              <li>AWS</li>
-              <li>DigitalOcean</li>
-              <li>Google Cloud</li>
-              <li>Azure</li>
-              <li>Ansible</li>
-              <li>Blue Prism</li>
-              <li>Jira</li>
-              <li>JetBrains</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="education" class="section reveal" aria-labelledby="education-title">
-      <div class="container">
-        <p class="section-eyebrow">05 — Education</p>
-        <h2 id="education-title" class="section-title">Where I studied</h2>
-
-        <div class="edu-layout">
-          <article class="edu-card">
-            <div class="edu-school">
-              <img src="assets/img/education/lpu.png" alt="" class="edu-logo" loading="lazy" width="48" height="48" />
-              <div>
-                <h3>Lovely Professional University</h3>
-                <p class="edu-degree">B.Tech (Hons.) — Computer Science</p>
-                <p class="edu-meta">August 2016 — July 2020</p>
-              </div>
+        <div class="oss-grid">
+          <article class="card oss-feature reveal" aria-labelledby="kanister-title">
+            <div class="oss-top">
+              <p class="repo mono">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.12-1.47-1.12-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.04 1.53 1.04.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.55 9.55 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z" /></svg>
+                kanisterio/kanister
+              </p>
+              <span class="badge mono">Core contributor</span>
             </div>
-            <div class="edu-coursework">
-              <h4>Relevant coursework</h4>
-              <ul class="pills pills-sm">
-                <li>Database Systems</li>
-                <li>Cloud Computing</li>
-                <li>Foundation of Algorithms</li>
-                <li>Machine Learning</li>
-                <li>Digital Marketing</li>
-              </ul>
+            <h3 id="kanister-title" class="oss-name">Kanister</h3>
+            <p class="oss-desc">
+              A framework for application-level data management on Kubernetes, and a CNCF sandbox project.
+              You describe how to back up and restore an app in a Blueprint; Kanister runs it.
+            </p>
+
+            <figure class="flow" aria-label="How a Kanister backup runs. Highlighted steps are the parts I built.">
+              <ol class="flow-steps mono">
+                <li>ActionSet</li>
+                <li>controller</li>
+                <li class="is-mine">Blueprint: CockroachDB</li>
+                <li class="is-mine">Kopia RepositoryServer</li>
+                <li>object storage</li>
+              </ol>
+              <figcaption class="mono"><i aria-hidden="true"></i> parts I built</figcaption>
+            </figure>
+
+            <ul class="bullets">
+              <li><strong>39+ merged PRs</strong> to the default branch, including core RepositoryServer workflows and Kopia command wrappers for concurrent client connections, volume snapshot data movers and Helm cache tuning.</li>
+              <li><strong>End-to-end Blueprints for CockroachDB</strong>: application-consistent backup and restore across distributed multi-node clusters, with automated E2E integration tests.</li>
+              <li><strong>CRD field immutability with CEL validation rules</strong> via Kubebuilder, tighter operator RBAC boundaries, and a 30-minute blocking wait removed from the controller's reconcile loop.</li>
+            </ul>
+
+            <a class="link-arrow" href="https://github.com/kanisterio/kanister/pulls?q=is%3Apr+author%3Ar4rajat+is%3Amerged" target="_blank" rel="noopener">
+              Merged PRs on GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <div class="oss-side">
+            <p class="oss-side-title mono reveal">Bugs found and reported upstream</p>
+
+            <a class="card issue reveal" href="https://github.com/kopia/kopia/issues/4140" target="_blank" rel="noopener">
+              <svg class="issue-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><circle cx="8" cy="8" r="1.4" class="fill" /></svg>
+              <span class="issue-ref mono">kopia/kopia#4140</span>
+              <span class="issue-title">Cache directory exceeds its limit during snapshot restore</span>
+              <span class="issue-note">Found a critical cache-limit breach in the Kopia storage engine. Maintainers triaged it as a robustness and resource-utilization bug.</span>
+              <span class="issue-labels mono"><i>bug</i><i>robustness</i><i>resource-utilization</i></span>
+            </a>
+
+            <a class="card issue reveal" href="https://github.com/operator-framework/operator-sdk/issues/6557" target="_blank" rel="noopener">
+              <svg class="issue-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" /><circle cx="8" cy="8" r="1.4" class="fill" /></svg>
+              <span class="issue-ref mono">operator-framework/operator-sdk#6557</span>
+              <span class="issue-title">Init fails when a parent Helm chart has nested sub-charts</span>
+              <span class="issue-note">Root-caused the failure and reported it, helping maintainers fix dependency handling.</span>
+              <span class="issue-labels mono"><i>language/helm</i></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ PROJECTS -->
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="section-head section-head--split reveal">
+          <p class="section-index mono">03 / Projects</p>
+          <div>
+            <h2 id="projects-title" class="section-title">Side projects</h2>
+            <p class="section-sub">Small systems I built to learn something properly.</p>
+          </div>
+          <div class="carousel-controls">
+            <span class="carousel-count mono" id="carousel-count" aria-hidden="true">01 / 04</span>
+            <button type="button" class="icon-btn" id="carousel-prev" aria-label="Previous project" aria-controls="project-track">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <button type="button" class="icon-btn" id="carousel-next" aria-label="Next project" aria-controls="project-track">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+        </header>
+      </div>
+
+      <div class="carousel reveal" aria-roledescription="carousel" aria-label="Side projects">
+        <ul class="carousel-track" id="project-track" tabindex="0" aria-label="Side projects, scroll sideways for more">
+          <!-- Backstore -->
+          <li class="slide" aria-roledescription="slide" aria-label="1 of 4">
+            <article class="card project">
+              <div class="project-figure">
+                <svg class="dg" viewBox="0 0 400 190" role="img" aria-labelledby="dg-bs">
+                  <title id="dg-bs">Backup and Restore custom resources are watched by the Backstore controller, which copies PVC data to and from a backup.</title>
+                  <defs>
+                    <marker id="ah-bs" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="dg-head" /></marker>
+                    <marker id="ahs-bs" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="dg-head dg-head--signal" /></marker>
+                  </defs>
+                  <path class="dg-edge dg-edge--flow" d="M120 49C136 49 134 86 150 86" marker-end="url(#ahs-bs)" />
+                  <path class="dg-edge" d="M120 141C136 141 134 104 150 104" marker-end="url(#ah-bs)" />
+                  <path class="dg-edge dg-edge--flow" d="M254 86C270 86 268 49 284 49" marker-end="url(#ahs-bs)" />
+                  <path class="dg-edge" d="M254 104C270 104 268 141 284 141" marker-end="url(#ah-bs)" />
+                  <path class="dg-edge dg-edge--dashed" d="M336 69V121" marker-start="url(#ah-bs)" marker-end="url(#ah-bs)" />
+                  <rect class="dg-box" x="12" y="30" width="108" height="38" rx="6" /><text class="dg-t" x="66" y="49">kind: Backup</text>
+                  <rect class="dg-box" x="12" y="122" width="108" height="38" rx="6" /><text class="dg-t" x="66" y="141">kind: Restore</text>
+                  <rect class="dg-box dg-box--accent" x="150" y="70" width="104" height="50" rx="6" /><text class="dg-t" x="202" y="88">controller</text><text class="dg-s" x="202" y="104">watch · all ns</text>
+                  <rect class="dg-box" x="284" y="30" width="104" height="38" rx="6" /><text class="dg-t" x="336" y="49">PVC</text>
+                  <rect class="dg-box dg-box--ghost" x="284" y="122" width="104" height="38" rx="6" /><text class="dg-t" x="336" y="141">backup copy</text>
+                </svg>
+              </div>
+              <div class="project-body">
+                <p class="project-kind mono">Kubernetes controller · Go</p>
+                <h3>Backstore</h3>
+                <p>A custom Kubernetes controller that watches Backup and Restore custom resources in every namespace. When one appears, it backs up or restores the underlying PVC data according to the spec.</p>
+                <ul class="tags" aria-label="Technologies"><li>Go</li><li>Operator-go</li><li>Docker</li><li>Kubernetes</li></ul>
+                <a class="link-arrow" href="https://github.com/r4rajat/backstore" target="_blank" rel="noopener">r4rajat/backstore <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </li>
+
+          <!-- Netpolmgr -->
+          <li class="slide" aria-roledescription="slide" aria-label="2 of 4">
+            <article class="card project">
+              <div class="project-figure">
+                <svg class="dg" viewBox="0 0 400 190" role="img" aria-labelledby="dg-np">
+                  <title id="dg-np">A label change goes from kubectl to the API server, which asks the netpolmgr webhook. The webhook reads NetworkPolicy selectors and denies the change if the label is in use.</title>
+                  <defs>
+                    <marker id="ah-np" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="dg-head" /></marker>
+                    <marker id="ahs-np" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="dg-head dg-head--signal" /></marker>
+                    <marker id="ahr-np" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="dg-head dg-head--red" /></marker>
+                  </defs>
+                  <path class="dg-edge dg-edge--flow" d="M120 49H146" marker-end="url(#ahs-np)" />
+                  <path class="dg-edge dg-edge--flow" d="M250 49H272" marker-end="url(#ahs-np)" />
+                  <path class="dg-edge dg-edge--dashed" d="M330 81V127" marker-end="url(#ah-np)" />
+                  <text class="dg-s dg-s--start" x="337" y="104">reads</text>
+                  <path class="dg-edge dg-edge--red" d="M292 81V98Q292 104 286 104H204Q198 104 198 110V127" marker-end="url(#ahr-np)" />
+                  <rect class="dg-box" x="12" y="30" width="108" height="38" rx="6" /><text class="dg-t" x="66" y="49">kubectl label</text>
+                  <rect class="dg-box" x="146" y="30" width="104" height="38" rx="6" /><text class="dg-t" x="198" y="49">API server</text>
+                  <rect class="dg-box dg-box--accent" x="272" y="30" width="116" height="50" rx="6" /><text class="dg-t" x="330" y="48">netpolmgr</text><text class="dg-s" x="330" y="64">validating webhook</text>
+                  <rect class="dg-box dg-box--ghost" x="272" y="128" width="116" height="38" rx="6" /><text class="dg-t" x="330" y="147">NetworkPolicy</text>
+                  <rect class="dg-box dg-box--red" x="146" y="128" width="104" height="38" rx="6" /><text class="dg-t dg-t--red" x="198" y="147">✕ denied</text>
+                </svg>
+              </div>
+              <div class="project-body">
+                <p class="project-kind mono">Admission webhook · Go</p>
+                <h3>Netpolmgr</h3>
+                <p>A validating admission webhook that guards pod labels. If a label is referenced by an active NetworkPolicy, edits to it are rejected, which prevents traffic-policy drift from routine label changes.</p>
+                <ul class="tags" aria-label="Technologies"><li>Go</li><li>Operator-go</li><li>Docker</li><li>Kubernetes</li></ul>
+                <a class="link-arrow" href="https://github.com/r4rajat/netpolmgr" target="_blank" rel="noopener">r4rajat/netpolmgr <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </li>
+
+          <!-- URL shortener -->
+          <li class="slide" aria-roledescription="slide" aria-label="3 of 4">
+            <article class="card project">
+              <div class="project-figure">
+                <svg class="dg" viewBox="0 0 400 190" role="img" aria-labelledby="dg-us">
+                  <title id="dg-us">A client asks the FastAPI service for a short link. Hot keys are served from Memcached; misses fall through to MongoDB, which refills the cache. The service answers with a redirect.</title>
+                  <defs>
+                    <marker id="ah-us" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="dg-head" /></marker>
+                    <marker id="ahs-us" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="dg-head dg-head--signal" /></marker>
+                  </defs>
+                  <path class="dg-edge dg-edge--flow" d="M104 42H134" marker-end="url(#ahs-us)" />
+                  <path class="dg-edge" d="M134 57H104" marker-end="url(#ah-us)" />
+                  <text class="dg-s" x="119" y="76">302</text>
+                  <path class="dg-edge dg-edge--flow" d="M246 49H276" marker-end="url(#ahs-us)" />
+                  <text class="dg-s" x="261" y="38">hit</text>
+                  <path class="dg-edge" d="M190 69V141Q190 147 196 147H276" marker-end="url(#ah-us)" />
+                  <text class="dg-s" x="233" y="138">miss</text>
+                  <path class="dg-edge dg-edge--dashed" d="M332 127V69" marker-end="url(#ah-us)" />
+                  <text class="dg-s dg-s--start" x="339" y="100">fill</text>
+                  <rect class="dg-box" x="12" y="30" width="92" height="38" rx="6" /><text class="dg-t" x="58" y="49">client</text>
+                  <rect class="dg-box dg-box--accent" x="134" y="30" width="112" height="38" rx="6" /><text class="dg-t" x="190" y="49">FastAPI</text>
+                  <rect class="dg-box" x="276" y="30" width="112" height="38" rx="6" /><text class="dg-t" x="332" y="49">Memcached</text>
+                  <rect class="dg-box" x="276" y="128" width="112" height="38" rx="6" /><text class="dg-t" x="332" y="147">MongoDB</text>
+                </svg>
+              </div>
+              <div class="project-body">
+                <p class="project-kind mono">Web service · Python</p>
+                <h3>URL Shortener Backend</h3>
+                <p>A FastAPI service that turns long URLs into short ones. MongoDB is the permanent key-value store and Memcached sits in front of it, so the most active links resolve fast.</p>
+                <ul class="tags" aria-label="Technologies"><li>Python 3</li><li>FastAPI</li><li>MongoDB</li><li>Memcached</li><li>Docker</li><li>Kubernetes</li></ul>
+                <a class="link-arrow" href="https://github.com/r4rajat/URL_Shortner_Backend" target="_blank" rel="noopener">r4rajat/URL_Shortner_Backend <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </li>
+
+          <!-- Robot Framework -->
+          <li class="slide" aria-roledescription="slide" aria-label="4 of 4">
+            <article class="card project">
+              <div class="project-figure">
+                <svg class="dg" viewBox="0 0 400 190" role="img" aria-labelledby="dg-rf">
+                  <title id="dg-rf">A Robot Framework suite calls keywords, which drive Selenium. Selenium clicks, types and asserts in a browser, and the results come back as a report.</title>
+                  <defs>
+                    <marker id="ah-rf" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="dg-head" /></marker>
+                    <marker id="ahs-rf" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="dg-head dg-head--signal" /></marker>
+                  </defs>
+                  <path class="dg-edge dg-edge--flow" d="M116 49H146" marker-end="url(#ahs-rf)" />
+                  <path class="dg-edge dg-edge--flow" d="M250 49H280" marker-end="url(#ahs-rf)" />
+                  <path class="dg-edge dg-edge--flow" d="M334 69V111" marker-end="url(#ahs-rf)" />
+                  <path class="dg-edge" d="M146 143H116" marker-end="url(#ah-rf)" />
+                  <rect class="dg-box" x="12" y="30" width="104" height="38" rx="6" /><text class="dg-t" x="64" y="49">suite.robot</text>
+                  <rect class="dg-box" x="146" y="30" width="104" height="38" rx="6" /><text class="dg-t" x="198" y="49">keywords</text>
+                  <rect class="dg-box dg-box--accent" x="280" y="30" width="108" height="38" rx="6" /><text class="dg-t" x="334" y="49">Selenium</text>
+                  <rect class="dg-box dg-box--ghost" x="12" y="124" width="104" height="38" rx="6" /><text class="dg-t" x="64" y="143">report.html</text>
+                  <rect class="dg-box" x="146" y="112" width="242" height="62" rx="6" />
+                  <path class="dg-edge" d="M146 126H388" />
+                  <circle class="dg-dot" cx="156" cy="119" r="2" /><circle class="dg-dot" cx="164" cy="119" r="2" /><circle class="dg-dot" cx="172" cy="119" r="2" />
+                  <text class="dg-t" x="267" y="151">click · type · assert</text>
+                </svg>
+              </div>
+              <div class="project-body">
+                <p class="project-kind mono">Automation · Python</p>
+                <h3>Robot Framework Demo</h3>
+                <p>A working notebook of Robot Framework patterns for RPA on top of Selenium and Python: locator strategies, custom keywords and end-to-end browser automation flows.</p>
+                <ul class="tags" aria-label="Technologies"><li>Python</li><li>Selenium</li><li>Robot Framework</li></ul>
+                <a class="link-arrow" href="https://github.com/r4rajat/robot-framework-demo" target="_blank" rel="noopener">r4rajat/robot-framework-demo <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <div class="wrap">
+          <div class="carousel-progress" aria-hidden="true"><span id="carousel-thumb"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ STACK -->
+    <section id="stack" class="section section--flush" aria-labelledby="stack-title">
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>Go</span><span>Kubernetes</span><span>Operators</span><span>client-go</span><span>Kubebuilder</span><span>CRDs</span><span>Kopia</span><span>Kanister</span><span>Helm</span><span>KubeVirt</span><span>OpenShift</span><span>CockroachDB</span><span>Prometheus</span><span>Amazon EKS</span>
+          <span>Go</span><span>Kubernetes</span><span>Operators</span><span>client-go</span><span>Kubebuilder</span><span>CRDs</span><span>Kopia</span><span>Kanister</span><span>Helm</span><span>KubeVirt</span><span>OpenShift</span><span>CockroachDB</span><span>Prometheus</span><span>Amazon EKS</span>
+        </div>
+      </div>
+
+      <div class="wrap section-pad">
+        <header class="section-head reveal">
+          <p class="section-index mono">04 / Stack</p>
+          <div>
+            <h2 id="stack-title" class="section-title">Tools of the trade</h2>
+            <p class="section-sub">What I reach for, grouped the way I think about it. Highlighted items are the ones I use most.</p>
+          </div>
+        </header>
+
+        <dl class="stack">
+          <div class="stack-row reveal">
+            <dt><span class="mono">01</span>Kubernetes &amp; cloud-native</dt>
+            <dd><ul class="tags tags--lg"><li class="is-core">Controllers</li><li class="is-core">Operators</li><li>Operator SDK</li><li>Custom Resource Definitions</li><li class="is-core">client-go</li><li>Kubebuilder</li><li>Helm</li><li>OpenShift</li><li>KubeVirt</li><li>CEL validation</li></ul></dd>
+          </div>
+          <div class="stack-row reveal">
+            <dt><span class="mono">02</span>Languages</dt>
+            <dd><ul class="tags tags--lg"><li class="is-core">Go</li><li>Python</li><li>Bash</li></ul></dd>
+          </div>
+          <div class="stack-row reveal">
+            <dt><span class="mono">03</span>Systems, storage &amp; data</dt>
+            <dd><ul class="tags tags--lg"><li class="is-core">Distributed systems</li><li>Distributed consensus</li><li class="is-core">Concurrency</li><li>Object storage</li><li>Backup &amp; DR</li><li>Kopia</li><li>Kanister</li><li>Linux kernel (page cache &amp; I/O)</li><li>CockroachDB</li><li>MongoDB</li></ul></dd>
+          </div>
+          <div class="stack-row reveal">
+            <dt><span class="mono">04</span>Backend, APIs &amp; auth</dt>
+            <dd><ul class="tags tags--lg"><li class="is-core">REST APIs</li><li class="is-core">Microservices</li><li>Event-driven architecture</li><li>RabbitMQ</li><li>OAuth2</li><li>JWT</li><li>SSO</li><li>RBAC &amp; cloud security</li></ul></dd>
+          </div>
+          <div class="stack-row reveal">
+            <dt><span class="mono">05</span>Cloud &amp; DevOps</dt>
+            <dd><ul class="tags tags--lg"><li>AWS (EKS, S3, EC2, RDS)</li><li>CI/CD pipelines</li><li>GitOps</li><li>Codefresh</li><li>Docker</li><li>Container security &amp; CVE remediation</li><li>Azure</li><li>Google Cloud</li><li>KVM</li><li>High availability</li><li>Git</li></ul></dd>
+          </div>
+          <div class="stack-row reveal">
+            <dt><span class="mono">06</span>Testing &amp; reliability</dt>
+            <dd><ul class="tags tags--lg"><li>Unit, integration, E2E &amp; soak testing</li><li>Debugging</li><li>Performance benchmarking</li><li>Prometheus</li><li>Grafana</li></ul></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ================================================================ EDUCATION -->
+    <section id="education" class="section" aria-labelledby="education-title">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="section-index mono">05 / Education</p>
+          <div>
+            <h2 id="education-title" class="section-title">Education</h2>
+          </div>
+        </header>
+
+        <div class="edu-grid">
+          <article class="card edu reveal">
+            <img src="assets/img/education/lpu.png" alt="" class="edu-logo" width="48" height="48" loading="lazy" />
+            <div>
+              <h3>B.Tech (Hons.), Computer Science and Engineering</h3>
+              <p class="edu-school">Lovely Professional University, Punjab</p>
+              <dl class="edu-facts mono">
+                <div><dt>Graduated</dt><dd>2020</dd></div>
+                <div><dt>CGPA</dt><dd>8.75 / 10</dd></div>
+              </dl>
             </div>
           </article>
 
-          <div class="cert-stack">
-            <h3 class="cert-stack-title">Certifications</h3>
-
-            <a class="cert-card" href="https://drive.google.com/file/d/1PmBRNFKjfWhNKDuli8FHgayd4tFiwwfh/view?usp=sharing" target="_blank" rel="noopener">
-              <div class="cert-card-content">
-                <p class="cert-name">MuleSoft Certified Developer — Level 1</p>
-                <p class="cert-issuer">MuleSoft</p>
-              </div>
-              <span class="cert-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="cert-card" href="https://coursera.org/share/fc73cfcd6e876f75f719c4027d8e59b1" target="_blank" rel="noopener">
-              <div class="cert-card-content">
-                <p class="cert-name">Getting Started with Go</p>
-                <p class="cert-issuer">Coursera · UC Irvine</p>
-              </div>
-              <span class="cert-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="cert-card" href="https://www.efset.org/cert/aEbEyP" target="_blank" rel="noopener">
-              <div class="cert-card-content">
-                <p class="cert-name">Standardized English Test (EFSET)</p>
-                <p class="cert-issuer">EF Education First</p>
-              </div>
-              <span class="cert-arrow" aria-hidden="true">↗</span>
-            </a>
+          <div class="card certs reveal">
+            <h3 class="certs-title mono">Certifications</h3>
+            <ul>
+              <li>
+                <a href="https://drive.google.com/file/d/1PmBRNFKjfWhNKDuli8FHgayd4tFiwwfh/view?usp=sharing" target="_blank" rel="noopener">
+                  <span>MuleSoft Certified Developer, Level 1</span><span class="mono">MuleSoft ↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://coursera.org/share/fc73cfcd6e876f75f719c4027d8e59b1" target="_blank" rel="noopener">
+                  <span>Getting Started with Go</span><span class="mono">Coursera · UC Irvine ↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.efset.org/cert/aEbEyP" target="_blank" rel="noopener">
+                  <span>EF Standard English Test</span><span class="mono">EF SET ↗</span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="section reveal" aria-labelledby="contact-title">
-      <div class="container container-narrow contact-block">
-        <p class="section-eyebrow">06 — Contact</p>
-        <h2 id="contact-title" class="section-title">Let's talk</h2>
-        <p class="contact-lede">
-          Open to interesting problems, collaborations, and good coffee. The fastest way
-          to reach me is below.
+    <!-- ================================================================ CONTACT -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="section-index mono reveal">06 / Contact</p>
+        <h2 id="contact-title" class="contact-title reveal">Got something that needs to run on Kubernetes?</h2>
+        <p class="contact-lede reveal">
+          I'm happy to talk about operators, storage, backup, or moving bare-metal software onto clusters.
+          Email is the fastest way to reach me.
         </p>
 
-        <div class="contact-buttons">
-          <a class="contact-btn" href="https://www.linkedin.com/in/rajat-gupta" target="_blank" rel="noopener" aria-label="LinkedIn">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M4 4h4v4H4zM4 10h4v10H4zM10 10h4v2c.7-1.3 2.2-2.3 4-2.3 3 0 4 2 4 4.5V20h-4v-5c0-1.4-.5-2.3-1.8-2.3S14 13.5 14 15v5h-4z"/>
-            </svg>
-            <span>LinkedIn</span>
-          </a>
-          <a class="contact-btn" href="https://github.com/r4rajat" target="_blank" rel="noopener" aria-label="GitHub">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.12-1.47-1.12-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.04 1.53 1.04.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.55 9.55 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/>
-            </svg>
-            <span>GitHub</span>
-          </a>
-          <a class="contact-btn" href="mailto:hello@r4rajat.com" aria-label="Email">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1 2v.4l8 5.1 8-5.1V7H4zm16 2.4l-7.5 4.8a1 1 0 01-1 0L4 9.4V17h16V9.4z"/>
-            </svg>
-            <span>Email</span>
-          </a>
+        <div class="mail-row reveal">
+          <a class="mail-link mono" href="mailto:hello@r4rajat.com">hello@r4rajat.com</a>
+          <button type="button" class="btn btn-ghost btn-sm" data-copy="hello@r4rajat.com">Copy</button>
         </div>
+
+        <ul class="contact-links mono reveal">
+          <li><a href="https://github.com/r4rajat" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.linkedin.com/in/rajat-gupta" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="resume.pdf" target="_blank" rel="noopener">Résumé (PDF) <span aria-hidden="true">↗</span></a></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner">
-      <p class="footer-copy">© <span id="year">2026</span> Rajat Gupta</p>
-      <div class="footer-socials" aria-label="Social links">
-        <a href="https://www.linkedin.com/in/rajat-gupta" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h4v4H4zM4 10h4v10H4zM10 10h4v2c.7-1.3 2.2-2.3 4-2.3 3 0 4 2 4 4.5V20h-4v-5c0-1.4-.5-2.3-1.8-2.3S14 13.5 14 15v5h-4z"/></svg>
-        </a>
-        <a href="https://github.com/r4rajat" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.12-1.47-1.12-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.04 1.53 1.04.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.55 9.55 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
-        </a>
-        <a href="mailto:hello@r4rajat.com" aria-label="Email">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1 2v.4l8 5.1 8-5.1V7H4zm16 2.4l-7.5 4.8a1 1 0 01-1 0L4 9.4V17h16V9.4z"/></svg>
-        </a>
-      </div>
+    <div class="wrap footer-inner mono">
+      <p>© <span id="year">2026</span> Rajat Gupta</p>
+      <p class="footer-note">Hand-written HTML, CSS and a little JavaScript.</p>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 
-  <script src="assets/js/projects.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </body>
 </html>
