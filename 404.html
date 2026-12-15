@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ans/3kRrQqCU/6OeOHAs/QpcxF7QBfT4TcaTYBaKUb0='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="robots" content="noindex" />
+  <title>Page not found · Rajat Gupta</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..110,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Absolute paths: GitHub Pages serves this file at whatever URL was missing. -->
+  <link rel="stylesheet" href="/assets/css/style.css" />
+
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('theme');
+        var prefers = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = stored || prefers;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="Rajat Gupta, home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">Rajat Gupta</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="section not-found">
+    <div class="wrap">
+      <p class="section-index mono">404 / Not found</p>
+      <h1 class="contact-title">This page isn't scheduled anywhere.</h1>
+      <pre class="not-found-log mono"><span class="prompt">$</span> kubectl get page
+<span class="err">Error from server (NotFound): the page you asked for doesn't exist</span></pre>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="/">Back to the homepage</a>
+        <a class="btn btn-ghost" href="/resume.pdf">Résumé (PDF)</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -4,20 +4,13 @@
   const docEl = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* Visually hidden polite live region for short announcements. */
   const createStatus = (id) => {
     const status = document.createElement('span');
     status.id = id;
+    status.className = 'sr-only';
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
-    status.style.position = 'absolute';
-    status.style.width = '1px';
-    status.style.height = '1px';
-    status.style.padding = '0';
-    status.style.margin = '-1px';
-    status.style.overflow = 'hidden';
-    status.style.clip = 'rect(0, 0, 0, 0)';
-    status.style.whiteSpace = 'nowrap';
-    status.style.border = '0';
     document.body.appendChild(status);
     return status;
   };
@@ -28,19 +21,19 @@
   const themeToggle = document.getElementById('theme-toggle');
   if (themeToggle) {
     const themeStatus = createStatus('theme-status');
-    const setPressed = () => {
+    const sync = () => {
       const isLight = docEl.dataset.theme === 'light';
       themeToggle.setAttribute('aria-pressed', isLight ? 'true' : 'false');
       themeToggle.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} theme`);
       themeToggle.title = `Switch to ${isLight ? 'dark' : 'light'} theme`;
     };
-    setPressed();
+    sync();
 
     themeToggle.addEventListener('click', () => {
       const next = docEl.dataset.theme === 'light' ? 'dark' : 'light';
       docEl.dataset.theme = next;
       try { localStorage.setItem('theme', next); } catch (e) {}
-      setPressed();
+      sync();
       themeStatus.textContent = `${next[0].toUpperCase()}${next.slice(1)} theme enabled.`;
     });
   }
@@ -49,16 +42,14 @@
      Footer year
      -----------------------------------------------------------------------*/
   const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* -----------------------------------------------------------------------
-     Sticky-nav scroll state
+     Sticky nav border once the page scrolls
      -----------------------------------------------------------------------*/
   const nav = document.querySelector('.nav');
   if (nav) {
-    const onScroll = () => {
-      nav.classList.toggle('is-scrolled', window.scrollY > 8);
-    };
+    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
   }
@@ -76,7 +67,6 @@
       hamburger.setAttribute('aria-expanded', 'false');
       hamburger.setAttribute('aria-label', 'Open menu');
       mobileMenu.hidden = true;
-      mobileMenu.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     };
     const openMenu = () => {
@@ -84,88 +74,47 @@
       hamburger.setAttribute('aria-expanded', 'true');
       hamburger.setAttribute('aria-label', 'Close menu');
       mobileMenu.hidden = false;
-      mobileMenu.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       if (menuLinks[0]) menuLinks[0].focus();
     };
     const closeAndRestoreFocus = () => {
       closeMenu();
-      // Returning to the trigger prevents focus from disappearing after Escape
-      // or after activating a mobile navigation link.
       hamburger.focus();
     };
 
     closeMenu();
     hamburger.addEventListener('click', () => {
-      mobileMenu.hidden ? openMenu() : closeAndRestoreFocus();
+      if (mobileMenu.hidden) openMenu();
+      else closeAndRestoreFocus();
     });
-    menuLinks.forEach((a) => a.addEventListener('click', closeAndRestoreFocus));
-    mobileMenu.addEventListener('keydown', (e) => {
-      if (e.key !== 'Tab' || menuLinks.length < 2) return;
-      const first = menuLinks[0];
-      const last = menuLinks[menuLinks.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    });
+    menuLinks.forEach((a) => a.addEventListener('click', closeMenu));
+
+    // Keep Tab inside the open menu: cycle between the toggle and the links.
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !mobileMenu.hidden) {
+      if (mobileMenu.hidden) return;
+      if (e.key === 'Escape') {
         e.preventDefault();
         closeAndRestoreFocus();
+        return;
       }
+      if (e.key !== 'Tab') return;
+      const ring = [hamburger, ...menuLinks];
+      const i = ring.indexOf(document.activeElement);
+      if (i === -1) return;
+      const next = e.shiftKey ? (i - 1 + ring.length) % ring.length : (i + 1) % ring.length;
+      e.preventDefault();
+      ring[next].focus();
+    });
+
+    // Leaving the mobile breakpoint with the menu open would leave scroll locked.
+    window.matchMedia('(min-width: 901px)').addEventListener('change', (mq) => {
+      if (mq.matches && !mobileMenu.hidden) closeMenu();
     });
   }
 
   /* -----------------------------------------------------------------------
-     Rotating role text
-     -----------------------------------------------------------------------*/
-  const ROLES = ['Developer', 'Gopher', 'k8s Enthusiast', 'RPA Enthusiast'];
-  const rotatingEl = document.getElementById('rotating-role');
-  if (rotatingEl) {
-    // The animated text changes one character at a time. Keep that visual
-    // treatment out of the accessibility tree and announce each finished role
-    // once instead of producing a stream of live-region updates.
-    rotatingEl.removeAttribute('aria-live');
-    if (!reduced) {
-      rotatingEl.setAttribute('aria-hidden', 'true');
-      const roleStatus = createStatus('rotating-role-status');
-      roleStatus.textContent = ROLES[0];
-
-      let roleIdx = 0;
-      let charIdx = 0;
-      let deleting = false;
-
-      const tick = () => {
-        const word = ROLES[roleIdx];
-        if (!deleting) {
-          rotatingEl.textContent = word.slice(0, ++charIdx);
-          if (charIdx === word.length) {
-            roleStatus.textContent = word;
-            deleting = true;
-            return setTimeout(tick, 1800);
-          }
-        } else {
-          rotatingEl.textContent = word.slice(0, --charIdx);
-          if (charIdx === 0) {
-            deleting = false;
-            roleIdx = (roleIdx + 1) % ROLES.length;
-            return setTimeout(tick, 240);
-          }
-        }
-        setTimeout(tick, deleting ? 40 : 90);
-      };
-      tick();
-    }
-  }
-
-  /* -----------------------------------------------------------------------
-     Section reveal on scroll. We add `js-ready` to <html> only if we can
-     actually animate in: that gates the CSS opacity:0 default so content
-     remains visible without JS or under reduced motion.
+     Reveal on scroll. `js-ready` gates the hidden starting state in CSS, so
+     content stays visible without JS or with reduced motion.
      -----------------------------------------------------------------------*/
   const reveals = document.querySelectorAll('.reveal');
   if (reveals.length && !reduced && 'IntersectionObserver' in window) {
@@ -173,185 +122,421 @@
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
-          }
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
         });
       },
-      { rootMargin: '0px 0px -80px 0px', threshold: 0.05 },
+      { rootMargin: '0px 0px -60px 0px', threshold: 0.08 },
     );
     reveals.forEach((el) => io.observe(el));
   }
 
   /* -----------------------------------------------------------------------
-     Projects: render, filter, expand
+     Active section in the nav
      -----------------------------------------------------------------------*/
-  const projectGrid = document.getElementById('project-grid');
-  const projects = (window.PORTFOLIO_PROJECTS || []);
-
-  if (projectGrid && projects.length) {
-    const escapeHtml = (s) =>
-      String(s).replace(/[&<>"']/g, (c) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;',
-      }[c]));
-
-    const cardHtml = (p) => {
-      const filterAttr = p.filters.join(' ');
-      const techHtml = p.tech.map((t) => `<li>${escapeHtml(t)}</li>`).join('');
-      const bodyHtml = p.body.map((para) => `<p>${escapeHtml(para)}</p>`).join('');
-      return `
-        <article
-          class="project-card"
-          data-filters="${escapeHtml(filterAttr)}"
-          aria-expanded="false"
-          tabindex="0"
-          aria-labelledby="proj-${escapeHtml(p.id)}-title"
-        >
-          <header class="project-head">
-            <h3 class="project-title" id="proj-${escapeHtml(p.id)}-title">${escapeHtml(p.title)}</h3>
-            <button
-              type="button"
-              class="project-toggle"
-              aria-label="Show details for ${escapeHtml(p.title)}"
-              aria-expanded="false"
-              aria-controls="proj-${escapeHtml(p.id)}-details"
-              data-project-toggle
-            >
-              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-          </header>
-          <p class="project-blurb">${escapeHtml(p.blurb)}</p>
-          <ul class="project-tech">${techHtml}</ul>
-          <div class="project-details" id="proj-${escapeHtml(p.id)}-details" aria-hidden="true" inert>
-            <div>
-              <div class="project-body">
-                ${bodyHtml}
-                <a class="project-link" href="${escapeHtml(p.github)}" target="_blank" rel="noopener">
-                  View on GitHub →
-                </a>
-              </div>
-            </div>
-          </div>
-        </article>
-      `;
-    };
-
-    projectGrid.innerHTML = projects.map(cardHtml).join('');
-
-    const focusableSelector = 'a, button, input, select, textarea, [tabindex]';
-    const setDetailsState = (card, expanded) => {
-      const details = card.querySelector('.project-details');
-      const btn = card.querySelector('[data-project-toggle]');
-      if (!details || !btn) return;
-
-      card.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-      details.setAttribute('aria-hidden', expanded ? 'false' : 'true');
-      details.toggleAttribute('inert', !expanded);
-      details.inert = !expanded;
-
-      // `inert` is supported by current browsers; temporarily removing tab
-      // stops makes the collapsed state safe in older browsers too.
-      details.querySelectorAll(focusableSelector).forEach((el) => {
-        if (!expanded) {
-          if (!el.hasAttribute('data-project-tabindex')) {
-            el.setAttribute('data-project-tabindex', el.getAttribute('tabindex') || '');
-          }
-          el.setAttribute('tabindex', '-1');
-        } else if (el.hasAttribute('data-project-tabindex')) {
-          const previous = el.getAttribute('data-project-tabindex');
-          if (previous) el.setAttribute('tabindex', previous);
-          else el.removeAttribute('tabindex');
-          el.removeAttribute('data-project-tabindex');
-        }
-      });
-    };
-
-    const toggleCard = (card) => {
-      const expanded = card.getAttribute('aria-expanded') === 'true';
-      setDetailsState(card, !expanded);
-      const btn = card.querySelector('[data-project-toggle]');
-      const titleEl = card.querySelector('.project-title');
-      if (btn && titleEl) {
-        btn.setAttribute(
-          'aria-label',
-          (expanded ? 'Show' : 'Hide') + ' details for ' + titleEl.textContent
-        );
-      }
-    };
-
-    projectGrid.querySelectorAll('.project-card').forEach((card) => setDetailsState(card, false));
-
-    /* Expand / collapse */
-    projectGrid.addEventListener('click', (e) => {
-      const card = e.target.closest('.project-card');
-      if (!card) return;
-      // Allow clicks on inner links to behave normally
-      if (e.target.closest('a')) return;
-      toggleCard(card);
-    });
-
-    projectGrid.addEventListener('keydown', (e) => {
-      const card = e.target.closest('.project-card');
-      if (!card || e.target !== card || (e.key !== 'Enter' && e.key !== ' ')) return;
-      e.preventDefault();
-      toggleCard(card);
-    });
-
-    /* Filter chips */
-    const chips = document.querySelectorAll('.filter-chip');
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const target = chip.dataset.filter;
-        chips.forEach((c) => {
-          c.classList.toggle('is-active', c === chip);
-          c.setAttribute('aria-selected', c === chip ? 'true' : 'false');
-        });
-        const cards = projectGrid.querySelectorAll('.project-card');
-        cards.forEach((card) => {
-          const filters = (card.dataset.filters || '').split(/\s+/);
-          const match = target === 'all' || filters.includes(target);
-          card.classList.toggle('is-hidden', !match);
-        });
-      });
-    });
-  }
-
-  /* -----------------------------------------------------------------------
-     Active section highlight in nav
-     -----------------------------------------------------------------------*/
-  const navLinks = document.querySelectorAll(
-    '.nav-links a[href^="#"], .mobile-menu a[href^="#"]',
-  );
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"], .mobile-menu a[href^="#"]');
   const sections = Array.from(document.querySelectorAll('main section[id]'));
   if (navLinks.length && sections.length) {
-    const setActiveSection = (activeId) => {
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const marker = window.scrollY + (nav ? nav.offsetHeight : 0) + 40;
+      let activeId = '';
+      sections.forEach((section) => {
+        if (section.offsetTop <= marker) activeId = section.id;
+      });
       navLinks.forEach((link) => {
-        const isActive = link.getAttribute('href').slice(1) === activeId;
-        link.style.color = isActive ? 'var(--text)' : '';
-        if (isActive) link.setAttribute('aria-current', 'page');
+        if (link.getAttribute('href').slice(1) === activeId) link.setAttribute('aria-current', 'true');
         else link.removeAttribute('aria-current');
       });
     };
+    const schedule = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+  }
 
-    const updateActiveSection = () => {
-      const scrollMarker = window.scrollY + (nav ? nav.offsetHeight : 0) + 24;
-      let activeId = '';
-      sections.forEach((section) => {
-        const sectionTop = section.getBoundingClientRect().top + window.scrollY;
-        if (sectionTop <= scrollMarker) activeId = section.id;
+  /* -----------------------------------------------------------------------
+     Hero figure: a tiny Deployment controller.
+
+     Nine replicas spread over three nodes. Pods are evicted now and then (or
+     deleted by the visitor); the "ReplicaSet" notices, creates replacements,
+     the "scheduler" places them on the least-loaded node, and they start.
+     The event log mirrors what `kubectl get events` would show.
+     -----------------------------------------------------------------------*/
+  const initCluster = () => {
+    const root = document.getElementById('cluster');
+    if (!root) return;
+    const queueEl = root.querySelector('[data-cluster-queue]');
+    const nodesEl = root.querySelector('[data-cluster-nodes]');
+    const logEl = root.querySelector('[data-cluster-log]');
+    const statusEl = root.querySelector('[data-cluster-status]');
+    const healthEl = root.querySelector('.cluster-health');
+    const chaosBtn = root.querySelector('[data-cluster-chaos]');
+    if (!queueEl || !nodesEl || !logEl || !statusEl) return;
+
+    const CAPACITY = 4;
+    const BASE_REPLICAS = 9;
+    const pods = new Map();
+    let desired = BASE_REPLICAS;
+    let now = performance.now();
+    let settled = true;
+    let nextChaos = now + 4000;
+    let nextScale = now + 26000;
+    let nextCreate = 0;
+    let timer = null;
+    let visible = false;
+
+    const rand = (n) => Math.floor(Math.random() * n);
+    const suffix = () => Array.from({ length: 5 }, () => 'bcdfghjklmnpqrstvwxz2456789'[rand(27)]).join('');
+
+    // Build nodes fresh (replaces the static no-JS markup).
+    nodesEl.textContent = '';
+    const nodes = ['node-a', 'node-b', 'node-c'].map((name) => {
+      const el = document.createElement('div');
+      el.className = 'node';
+      const head = document.createElement('div');
+      head.className = 'node-head mono';
+      const label = document.createElement('span');
+      label.textContent = name;
+      const count = document.createElement('span');
+      head.append(label, count);
+      const slotsEl = document.createElement('div');
+      slotsEl.className = 'slots';
+      const slotEls = Array.from({ length: CAPACITY }, () => {
+        const s = document.createElement('div');
+        s.className = 'slot';
+        slotsEl.appendChild(s);
+        return s;
       });
-      setActiveSection(activeId);
+      el.append(head, slotsEl);
+      nodesEl.appendChild(el);
+      return { name, count, slotEls, slots: new Array(CAPACITY).fill(null) };
+    });
+
+    const used = (node) => node.slots.filter(Boolean).length;
+
+    const clock = () => new Date().toTimeString().slice(0, 8);
+    const log = (reason, message, tone) => {
+      const li = document.createElement('li');
+      const time = document.createElement('time');
+      time.textContent = clock();
+      const ev = document.createElement('b');
+      ev.className = `ev ev-${tone || 'normal'}`;
+      ev.textContent = reason;
+      const msg = document.createElement('span');
+      msg.textContent = message;
+      li.append(time, ev, msg);
+      logEl.appendChild(li);
+      while (logEl.children.length > 5) logEl.firstElementChild.remove();
     };
 
-    updateActiveSection();
-    window.addEventListener('scroll', updateActiveSection, { passive: true });
-    window.addEventListener('resize', updateActiveSection, { passive: true });
-    window.addEventListener('hashchange', updateActiveSection);
+    const setState = (pod, state) => {
+      pod.state = state;
+      pod.el.dataset.state = state;
+    };
+
+    const makePod = () => {
+      const id = `site-${suffix()}`;
+      const el = document.createElement('span');
+      el.className = 'pod';
+      el.dataset.id = id;
+      el.title = id;
+      const pod = { id, el, state: 'pending', node: null, slot: -1, born: now, warned: false };
+      setState(pod, 'pending');
+      pods.set(id, pod);
+      return pod;
+    };
+
+    const place = (pod, node) => {
+      const slot = node.slots.indexOf(null);
+      node.slots[slot] = pod.id;
+      pod.node = node;
+      pod.slot = slot;
+      node.slotEls[slot].appendChild(pod.el);
+    };
+
+    const remove = (pod) => {
+      if (pod.node) pod.node.slots[pod.slot] = null;
+      pod.el.remove();
+      pods.delete(pod.id);
+    };
+
+    const live = () => Array.from(pods.values()).filter((p) => p.state !== 'failing' && p.state !== 'terminating');
+
+    const render = () => {
+      let ready = 0;
+      pods.forEach((p) => { if (p.state === 'running') ready += 1; });
+      const ok = ready === desired && live().length === desired;
+      statusEl.textContent = `ready ${ready}/${desired}`;
+      if (healthEl) healthEl.dataset.health = ok ? 'ok' : 'busy';
+      nodes.forEach((n) => { n.count.textContent = `${used(n)}/${CAPACITY}`; });
+      return ok;
+    };
+
+    // Seed: nine running pods, three per node, and a log with real timestamps.
+    for (let i = 0; i < BASE_REPLICAS; i += 1) {
+      const pod = makePod();
+      place(pod, nodes[i % nodes.length]);
+      setState(pod, 'running');
+    }
+    logEl.textContent = '';
+    log('ScalingReplicaSet', `Scaled up replica set site to ${BASE_REPLICAS}`, 'normal');
+    log('Ready', `${BASE_REPLICAS}/${BASE_REPLICAS} replicas available`, 'ok');
+    render();
+
+    const kill = (pod, byVisitor) => {
+      if (!pod || (pod.state !== 'running' && pod.state !== 'creating')) return;
+      if (byVisitor) {
+        setState(pod, 'terminating');
+        pod.goneAt = now + 700;
+        log('Killing', `${pod.id} deleted by you`, 'bad');
+      } else {
+        setState(pod, 'failing');
+        pod.failAt = now + 1300;
+        log('Evicted', `${pod.id}: ${pod.node.name} memory pressure`, 'warn');
+      }
+      settled = false;
+      wake();
+    };
+
+    const step = () => {
+      now = performance.now();
+
+      // Kubelet: advance pod lifecycles.
+      pods.forEach((pod) => {
+        if (pod.state === 'failing' && now >= pod.failAt) {
+          setState(pod, 'terminating');
+          pod.goneAt = now + 600;
+        } else if (pod.state === 'terminating' && now >= pod.goneAt) {
+          remove(pod);
+        } else if (pod.state === 'creating' && now >= pod.readyAt) {
+          setState(pod, 'running');
+          log('Started', `${pod.id} running on ${pod.node.name}`, 'ok');
+        }
+      });
+
+      // ReplicaSet controller: converge on the desired count, one change at a time.
+      const current = live();
+      if (current.length < desired && now >= nextCreate) {
+        const pod = makePod();
+        queueEl.appendChild(pod.el);
+        log('SuccessfulCreate', `Created pod ${pod.id}`, 'normal');
+        nextCreate = now + 380;
+        settled = false;
+      } else if (current.length > desired) {
+        const order = { pending: 0, creating: 1, running: 2 };
+        const victim = current.sort((a, b) => order[a.state] - order[b.state] || b.born - a.born)[0];
+        setState(victim, 'terminating');
+        victim.goneAt = now + 600;
+        log('Killing', `${victim.id} scaled down`, 'normal');
+        settled = false;
+      }
+
+      // Scheduler: bind the oldest pending pod to the least-loaded node with room.
+      const pending = Array.from(pods.values()).find((p) => p.state === 'pending' && now - p.born > 550);
+      if (pending) {
+        const candidates = nodes.filter((n) => used(n) < CAPACITY);
+        if (candidates.length) {
+          const least = Math.min(...candidates.map(used));
+          const best = candidates.filter((n) => used(n) === least);
+          const node = best[rand(best.length)];
+          place(pending, node);
+          setState(pending, 'creating');
+          pending.readyAt = now + 1100 + rand(1100);
+          log('Scheduled', `Assigned ${pending.id} to ${node.name}`, 'normal');
+        } else if (!pending.warned) {
+          pending.warned = true;
+          log('FailedScheduling', '0/3 nodes available: insufficient pods', 'warn');
+        }
+      }
+
+      // Background chaos and a gentle scale wave, unless motion is reduced.
+      if (!reduced) {
+        if (now >= nextChaos) {
+          const running = Array.from(pods.values()).filter((p) => p.state === 'running');
+          if (running.length) kill(running[rand(running.length)], false);
+          nextChaos = now + 6500 + rand(4500);
+        }
+        if (now >= nextScale) {
+          desired = desired === BASE_REPLICAS ? BASE_REPLICAS + 2 : BASE_REPLICAS;
+          log('ScalingReplicaSet', `Scaled replica set site to ${desired}`, 'normal');
+          settled = false;
+          nextScale = now + 24000 + rand(10000);
+        }
+      }
+
+      const ok = render();
+      if (ok && !settled) {
+        settled = true;
+        log('Ready', `${desired}/${desired} replicas available`, 'ok');
+      }
+    };
+
+    function run() {
+      if (timer) return;
+      timer = window.setInterval(step, 320);
+    }
+    function pause() {
+      window.clearInterval(timer);
+      timer = null;
+    }
+    function wake() {
+      if (visible && !document.hidden) run();
+    }
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries[0].isIntersecting;
+        if (visible && !document.hidden) {
+          // Don't fire a backlog of chaos after being off-screen for a while.
+          now = performance.now();
+          nextChaos = Math.max(nextChaos, now + 2500);
+          nextScale = Math.max(nextScale, now + 12000);
+          run();
+        } else {
+          pause();
+        }
+      }).observe(root);
+    } else {
+      visible = true;
+      run();
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pause();
+      else wake();
+    });
+
+    nodesEl.addEventListener('click', (e) => {
+      const el = e.target.closest('.pod');
+      if (el) kill(pods.get(el.dataset.id), true);
+    });
+    if (chaosBtn) {
+      chaosBtn.addEventListener('click', () => {
+        const running = Array.from(pods.values()).filter((p) => p.state === 'running');
+        if (running.length) kill(running[rand(running.length)], true);
+      });
+    }
+  };
+  initCluster();
+
+  /* -----------------------------------------------------------------------
+     Projects carousel: native scroll-snap, plus buttons, a progress thumb,
+     a counter and mouse drag.
+     -----------------------------------------------------------------------*/
+  const initCarousel = () => {
+    const track = document.getElementById('project-track');
+    const prev = document.getElementById('carousel-prev');
+    const next = document.getElementById('carousel-next');
+    const count = document.getElementById('carousel-count');
+    const thumb = document.getElementById('carousel-thumb');
+    if (!track || !prev || !next) return;
+    const slides = Array.from(track.children);
+    const total = slides.length;
+    const pad = (n) => String(n).padStart(2, '0');
+
+    const stepSize = () => {
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return slides[0].getBoundingClientRect().width + gap;
+    };
+
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = track.scrollWidth - track.clientWidth;
+      const x = track.scrollLeft;
+      prev.disabled = x <= 2;
+      next.disabled = x >= max - 2;
+      const index = x >= max - 2 ? total : Math.min(total, Math.round(x / stepSize()) + 1);
+      if (count) count.textContent = `${pad(index)} / ${pad(total)}`;
+      if (thumb) {
+        const ratio = track.scrollWidth ? track.clientWidth / track.scrollWidth : 1;
+        thumb.style.width = `${Math.max(ratio, 0.08) * 100}%`;
+        const travel = (1 - Math.max(ratio, 0.08)) / Math.max(ratio, 0.08);
+        thumb.style.transform = `translateX(${max > 0 ? (x / max) * travel * 100 : 0}%)`;
+      }
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+
+    const go = (dir) => {
+      track.scrollBy({ left: dir * stepSize(), behavior: reduced ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    update();
+
+    // Mouse drag. Touch and trackpads already scroll natively.
+    let drag = null;
+    let suppressClick = false;
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: track.scrollLeft, moved: false, id: e.pointerId };
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 5) {
+        drag.moved = true;
+        track.classList.add('is-dragging');
+        track.setPointerCapture(drag.id);
+      }
+      if (drag.moved) track.scrollLeft = drag.left - dx;
+    });
+    const endDrag = () => {
+      if (!drag) return;
+      const moved = drag.moved;
+      drag = null;
+      if (!moved) return;
+      suppressClick = true;
+      const size = stepSize();
+      const target = Math.round(track.scrollLeft / size) * size;
+      track.classList.remove('is-dragging');
+      track.scrollTo({ left: target, behavior: reduced ? 'auto' : 'smooth' });
+      window.setTimeout(() => { suppressClick = false; }, 0);
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('click', (e) => {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  };
+  initCarousel();
+
+  /* -----------------------------------------------------------------------
+     Copy-to-clipboard buttons
+     -----------------------------------------------------------------------*/
+  const copyButtons = document.querySelectorAll('[data-copy]');
+  if (copyButtons.length) {
+    const copyStatus = createStatus('copy-status');
+    copyButtons.forEach((btn) => {
+      const label = btn.textContent;
+      btn.addEventListener('click', async () => {
+        let done = false;
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy);
+          done = true;
+        } catch (e) {
+          done = false;
+        }
+        btn.textContent = done ? 'Copied' : 'Copy failed';
+        copyStatus.textContent = done ? 'Email address copied to clipboard.' : 'Could not copy. Select the address and copy it manually.';
+        window.setTimeout(() => {
+          btn.textContent = label;
+          copyStatus.textContent = '';
+        }, 1800);
+      });
+    });
   }
 })();
